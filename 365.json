@@ -1,14 +1,32 @@
 {
-  "slug": "demo",
-  "name": { "zh-HK": "示範 App", "en": "Demo app" },
-  "tagline": { "zh-HK": "輸入一段文字，AI 逐字回應", "en": "Type something and the AI answers as it writes" },
-  "description": { "zh-HK": "365 App 範本的示範頁。", "en": "The demo page of the 365 app template." },
-  "audiences": ["teacher"],
-  "subjects": ["cross"],
-  "levels": ["primary", "secondary"],
-  "usesAi": true,
+  "slug": "ridge-sightlines",
+  "name": {
+    "zh-HK": "山脊另一面",
+    "en": "Beyond the Ridge"
+  },
+  "tagline": {
+    "zh-HK": "從龍脊這一邊能看見石澳嗎？",
+    "en": "Can you see Shek O from this side of the ridge?"
+  },
+  "description": {
+    "zh-HK": "在地圖選擇兩點，轉到鳥瞰圖和剖面圖，用地形高度判斷哪一段山脊擋住視線。",
+    "en": "Choose two points on a map, inspect the terrain in 3D and trace a sightline on the elevation profile."
+  },
+  "audiences": [
+    "teacher",
+    "student"
+  ],
+  "subjects": [
+    "stem",
+    "cross"
+  ],
+  "levels": [
+    "primary",
+    "secondary"
+  ],
+  "usesAi": false,
   "licence": "MIT",
-  "repoUrl": "https://github.com/evoke-AI-lab/365-app-template",
-  "author": "StarlingMind",
+  "repoUrl": "https://github.com/evoke-AI-lab/365-app-002-ridge-sightlines",
+  "author": "DD365",
   "screenshots": []
 }

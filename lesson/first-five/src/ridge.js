@@ -1,3 +1,4 @@
+import { keeps, keptChanged } from '../../kept.mjs'
 // icons: Map MapPin MapPinned Milestone Layers3 Waypoints Rotate3D View MountainSnow Mountain ChartSpline ChartNoAxesCombined Ruler Navigation Move3D MapPinPlusInside Route MousePointer2 Move Grid2X2 Earth BookOpenCheck Compass ScanLine FoldVertical Hand EyeOff PanelLeft CloudSun Search Share2 Sheet LocateFixed Crosshair ChevronsUpDown Hand ZoomIn ZoomOut ArrowLeftRight GraduationCap ClipboardCheck Scan
 import {
   $,
@@ -152,7 +153,10 @@ function resetStudy(next, fromFile = false) {
   s = structuredClone(next)
   cursor = null
   if (!s.reveal) s.relief = false
-  if (!fromFile) touch(false)
+  if (!fromFile) {
+    touch(false)
+    keptChanged()
+  }
   work = []
   future = []
   update()
@@ -875,6 +879,23 @@ function portableStudy(blank = false) {
     Object.assign(data, { guess: Array(145).fill(null), prediction: '', reveal: false, relief: false })
   return { ...data, source: credit, limitations: caution }
 }
+function readStudy(v) {
+  ensure(validStudy(v))
+  const scope = windowAt(...v.center, v.width)
+  ensure(inside(scope, v.a) && inside(scope, v.b), '剖面兩端必須位於圖內。')
+  return v
+}
+
+function registerStudy() {
+  keeps('profile', {
+    data: () => portableStudy(),
+    read: readStudy,
+    put(value) {
+      resetStudy(value, true)
+      touch()
+    },
+  })
+}
 function save() {
   saveWork(portableStudy(), '地形練習-' + s.title)
 }
@@ -920,13 +941,7 @@ function wire() {
   shortcuts({ save, undo })
   onActions({
     save,
-    read: () =>
-      openWork((v) => {
-        ensure(validStudy(v))
-        const scope = windowAt(...v.center, v.width)
-        ensure(inside(scope, v.a) && inside(scope, v.b), '剖面兩端必須位於圖內。')
-        resetStudy(v, true)
-      }),
+    read: () => openWork((value) => resetStudy(readStudy(value), true)),
     undo: () => undo(),
     redo: () => undo(true),
     source: sources,
@@ -941,6 +956,7 @@ function wire() {
     north: () => {
       s.bearing = 0
       s.tilt = 61
+      keptChanged()
       update()
     },
     guess: () => {
@@ -1009,6 +1025,7 @@ function start() {
       main()
       resetStudy(hero())
       wire()
+      registerStudy()
     } catch (e) {
       fault(e)
     }

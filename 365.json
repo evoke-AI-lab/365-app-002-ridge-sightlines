@@ -31,5 +31,46 @@
   "screenshots": [
     "https://raw.githubusercontent.com/evoke-AI-lab/365-app-002-ridge-sightlines/main/catalogue/preview.webp"
   ],
-  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-002-ridge-sightlines/main/catalogue/icon.png"
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-002-ridge-sightlines/main/catalogue/icon.png",
+  "guide": {
+    "search": {
+      "zh-HK": [
+        "地形剖面",
+        "龍脊",
+        "石澳",
+        "等高線",
+        "地理",
+        "視線",
+        "地圖閱讀",
+        "山脊",
+        "高度"
+      ],
+      "en": [
+        "topographic map",
+        "contours",
+        "terrain profile",
+        "lines of sight",
+        "Dragon’s Back",
+        "Shek O",
+        "map reading",
+        "elevation"
+      ]
+    },
+    "classroom": {
+      "zh-HK": "投影龍脊與石澳的地圖，先遮住剖面。請學生沿 A 至 B 找出等高線最密的一段，畫出心目中的山脊，再投票預測從 A 能否看見 B。\n\n核對視線後，請兩人一組指出第一個遮擋位置。固定 A 和 B 的位置，只調高 B 的觀察高度。請學生記下仍被遮擋及剛好看得見的兩個高度，用剖面解釋差別。",
+      "en": "Show the map of Dragon’s Back and Shek O. Ask pairs to find the closest contours along A–B, sketch the ridge and predict whether they can see B from A.\n\nReveal the profile and point to the first obstruction. Keep both locations fixed and raise the observer at B. Record one height at which the ridge still blocks the view and one just high enough to clear it. Ask for an explanation using both lines on the profile."
+    },
+    "faq": [
+      {
+        "question": {
+          "zh-HK": "為甚麼平面圖連得到兩點，實際視線卻會受阻？",
+          "en": "Why can I join the points on the map and still have a blocked view?"
+        },
+        "answer": {
+          "zh-HK": "平面圖的直線只顯示路徑。沿剖面比較地面和兩位觀察者之間的直線，找出地面高於視線的地方。模型只反映地形，實地的樹木和建築也會影響視野。",
+          "en": "The map shows the path across the ground. On the profile, find where the ground rises above the line joining the observers. Trees and buildings may also affect the view in the field."
+        }
+      }
+    ]
+  }
 }
